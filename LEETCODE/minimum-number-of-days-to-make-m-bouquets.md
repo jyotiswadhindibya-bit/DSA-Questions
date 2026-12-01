@@ -105,6 +105,44 @@ class Solution {
 }
 ```
 
+
+#### C++
+
+```cpp
+class Solution {
+public:
+    int minDays(vector<int>& bd, int m, int k) {
+        int n=bd.size(),l=bd[0],h=bd[0],res=0;
+        if((long long)m*k>n) return -1;
+        for(int i=1;i<n;i++){
+            l=min(l,bd[i]);
+            h=max(h,bd[i]);
+        }
+        while(l<=h){
+            int mid=l+(h-l)/2;
+            if(possible(bd,m,k,mid)){
+                res=mid;
+                h=mid-1;
+            }
+            else l=mid+1;
+        }
+        return res;
+    }
+    bool possible(vector<int>& bd,int m,int k,int mid){
+        int n=bd.size(),t=0,c=0;
+        for(int i=0;i<n;i++){
+            if(bd[i]<=mid) c++;
+            else c=0;
+            if(c==k){
+                t++;
+                c=0;
+            }
+            if(t==m) return true;
+        }
+        return false;
+    }
+};
+```
 <!-- tabs:end -->
 
 <!-- solution:end -->
