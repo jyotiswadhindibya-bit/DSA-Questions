@@ -96,6 +96,26 @@ public:
 };
 ```
 
+
+#### Java
+
+```java
+class Solution {
+    public int longestBalanced(int[] nums) {
+        int n=nums.length,res=0;
+        for(int l=0;l<n;l++){
+            HashSet<Integer> o=new HashSet<>();
+            HashSet<Integer> e=new HashSet<>();
+            for(int r=l;r<n;r++){
+                if(nums[r]%2==0) e.add(nums[r]);
+                else o.add(nums[r]);
+                if(e.size()==o.size()) res=Math.max(res,r-l+1);;
+            }
+        }
+        return res;
+    }
+}
+```
 <!-- tabs:end -->
 
 <!-- solution:end -->
