@@ -77,6 +77,27 @@ public:
 };
 ```
 
+
+#### Java
+
+```java
+class Solution {
+    public int peakIndexInMountainArray(int[] arr) {
+        int n=arr.length,l=0,h=n-1,resv=-1,resi=-1;
+        while(l<=h){
+            int m=l+(h-l)/2;
+            if(resv<arr[m]){
+                resv=arr[m];
+                resi=m;
+            }
+            if(m<n-1)
+            if(arr[m+1]<arr[m]) h=m-1;
+            else l=m+1;
+        }
+        return resi;
+    }
+}
+```
 <!-- tabs:end -->
 
 <!-- solution:end -->
