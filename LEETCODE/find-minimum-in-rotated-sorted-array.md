@@ -83,6 +83,24 @@ public:
 };
 ```
 
+
+#### Java
+
+```java
+class Solution {
+    public int findMin(int[] nums) {
+        int n=nums.length,l=0,h=n-1,res=5000;
+        if(nums[l]<nums[h]) return nums[0];
+        while(l<=h){
+            int m=l+(h-l)/2;
+            res=Math.min(res,nums[m]);
+            if(nums[m]>nums[h]) l=m+1;
+            else h=m-1;
+        }
+        return res;
+    }
+}
+```
 <!-- tabs:end -->
 
 <!-- solution:end -->
