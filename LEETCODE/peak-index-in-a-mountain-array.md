@@ -68,7 +68,6 @@ public:
                 resv=arr[m];
                 resi=m;
             }
-            if(m<n-1)
             if(arr[m+1]<arr[m]) h=m-1;
             else l=m+1;
         }
@@ -76,7 +75,6 @@ public:
     }
 };
 ```
-
 
 #### Java
 
